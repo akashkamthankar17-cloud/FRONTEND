@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mind Shelf | Psychology Bookstore</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f7f6f2;
+            color: #252720;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* HEADER */
+
+        header {
+            width: 100%;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8e6df;
+            background: #f7f6f2;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -.7px;
+        }
+
+        .logo span {
+            color: #78816a;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #55574f;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        nav a:hover {
+            color: #78816a;
+        }
+
+        .header-button {
+            text-decoration: none;
+            color: white;
+            background: #33382e;
+            padding: 11px 20px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 75px 7% 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .small-heading {
+            color: #818a72;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(43px, 5vw, 67px);
+            line-height: 1.12;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #78816a;
+        }
+
+        .hero p {
+            max-width: 490px;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #777970;
+            margin-bottom: 27px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #33382e;
+            color: white;
+            text-decoration: none;
+            padding: 14px 25px;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            background: #78816a;
+        }
+
+        .hero-image {
+            width: 390px;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        /* INTRODUCTION */
+
+        .intro {
+            background: #eeeee7;
+            padding: 35px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 600;
+        }
+
+        .intro p {
+            max-width: 500px;
+            color: #777970;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* BOOK SECTION */
+
+        .books-section {
+            padding: 75px 7%;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 35px;
+            gap: 20px;
+        }
+
+        .section-top h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 37px;
+            font-weight: 600;
+        }
+
+        .section-top p {
+            color: #85867d;
+            font-size: 13px;
+            margin-top: 9px;
+        }
+
+        .book-count {
+            font-size: 12px;
+            color: #828477;
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 24px;
+        }
+
+        /* BOOK CARD */
+
+        .book-card {
+            background: #fff;
+            border: 1px solid #eae9e3;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: .25s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(40, 40, 30, .07);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 270px;
+            background: #efeee9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .book-cover img {
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            box-shadow: 0 7px 18px rgba(0, 0, 0, .14);
+            display: block;
+        }
+
+        .book-info {
+            padding: 21px;
+        }
+
+        .book-category {
+            color: #829075;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .book-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 10px 0 7px;
+            font-weight: 600;
+        }
+
+        .book-description {
+            font-size: 12px;
+            color: #777970;
+            line-height: 1.8;
+            min-height: 66px;
+        }
+
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin: 19px 0;
+            padding: 13px 0;
+            border-top: 1px solid #eeeee9;
+            border-bottom: 1px solid #eeeee9;
+        }
+
+        .author img {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e9e8e1;
+        }
+
+        .author-details strong {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .author-details span {
+            font-size: 10px;
+            color: #92938b;
+        }
+
+        .book-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .buy-button {
+            display: inline-block;
+            background: #33382e;
+            color: white;
+            padding: 10px 15px;
+            font-size: 11px;
+            text-decoration: none;
+            border-radius: 3px;
+            transition: .2s;
+        }
+
+        .buy-button:hover {
+            background: #78816a;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: #eeeee7;
+            padding: 65px 7%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .about p {
+            color: #777970;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 3px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 35px 7%;
+            background: #292d26;
+            color: white;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        footer .logo {
+            font-size: 23px;
+        }
+
+        footer p {
+            font-size: 11px;
+            color: #c1c3b9;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+        }
+
+        .footer-links a {
+            color: #d3d4cc;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* TABLET */
+
+        @media(max-width: 950px) {
+            .book-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-image {
+                width: 330px;
+                height: 300px;
+            }
+
+            .hero {
+                gap: 25px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 650px) {
+            header {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            nav {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 11px;
+            }
+
+            .header-button {
+                font-size: 10px;
+                padding: 10px 13px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .hero-image {
+                width: 100%;
+                height: 250px;
+            }
+
+            .intro {
+                padding: 30px 6%;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .books-section {
+                padding: 55px 5%;
+            }
+
+            .section-top {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .section-top h2 {
+                font-size: 32px;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .book-cover {
+                height: 290px;
+            }
+
+            .book-description {
+                min-height: auto;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 50px 6%;
+            }
+
+            .about h2 {
+                font-size: 32px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="#" class="logo">The Mind <span>Shelf.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#books">Books</a>
+            <a href="#authors">Authors</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#books" class="header-button">Explore Books →</a>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-heading">A SPACE FOR CURIOUS MINDS</div>
+
+            <h1>
+                Understand<br>
+                Yourself <span>Better.</span>
+            </h1>
+
+            <p>
+                Explore a carefully selected collection of books
+                on psychology, human behaviour, habits and the
+                science behind the way we think.
+            </p>
+
+            <a href="#books" class="hero-button">
+                Browse The Collection →
+            </a>
+
+        </div>
+
+        <img class="hero-image"
+            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=85"
+            alt="A peaceful library with bookshelves">
+
+    </section>
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <h2>Read. Reflect. Grow.</h2>
+
+        <p>
+            Good books don't just give information.
+            They change the way we see ourselves,
+            understand people and experience the world.
+        </p>
+
+    </section>
+
+    <!-- BOOK COLLECTION -->
+
+    <section class="books-section" id="books">
+
+        <div class="section-top">
+
+            <div>
+                <div class="small-heading">THE READING COLLECTION</div>
+                <h2>Books for the Mind.</h2>
+                <p>A collection worth spending your time on.</p>
+            </div>
+
+            <div class="book-count">12 Selected Books / 2026</div>
+
+        </div>
+
+        <div class="book-grid">
+
+            <!-- BOOK 1 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Atomic Habits book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Habits & Behaviour</span>
+                    <h3>Atomic Habits</h3>
+
+                    <p class="book-description">
+                        A practical guide to building good habits
+                        and breaking bad ones. James Clear explains
+                        how tiny improvements can create remarkable
+                        long-term changes in everyday life.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>James Clear</strong>
+                            <span>Writer & Speaker</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹499</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 2 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg"
+                        alt="Thinking Fast and Slow book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Cognitive Psychology</span>
+                    <h3>Thinking, Fast and Slow</h3>
+
+                    <p class="book-description">
+                        Discover the two systems that influence
+                        our thinking and decisions. This book
+                        explores mental shortcuts, judgement,
+                        biases and the hidden patterns of the mind.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Daniel Kahneman</strong>
+                            <span>Psychologist & Nobel Laureate</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹599</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 3 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg"
+                        alt="The Psychology of Money book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Behavioural Psychology</span>
+                    <h3>The Psychology of Money</h3>
+
+                    <p class="book-description">
+                        An interesting look at how emotions,
+                        personal experiences and behaviour
+                        influence financial decisions. It shows
+                        why managing money is also about mindset.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Morgan Housel</strong>
+                            <span>Author & Financial Writer</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹399</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 4 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg"
+                        alt="Man's Search for Meaning book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Human Psychology</span>
+                    <h3>Man's Search for Meaning</h3>
+
+                    <p class="book-description">
+                        Viktor Frankl shares his experiences
+                        and explores how finding meaning can
+                        help people face even the most difficult
+                        circumstances in life.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Viktor E. Frankl</strong>
+                            <span>Psychiatrist & Author</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹299</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 5 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780812981605-L.jpg"
+                        alt="The Power of Habit book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Habits & Behaviour</span>
+                    <h3>The Power of Habit</h3>
+
+                    <p class="book-description">
+                        Charles Duhigg explores how habits
+                        work and why they shape our daily lives.
+                        Learn about the habit loop and how
+                        routines can be changed over time.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Charles Duhigg</strong>
+                            <span>Journalist & Author</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹399</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 6 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780061241895-L.jpg" alt="Influence book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Social Psychology</span>
+                    <h3>Influence</h3>
+
+                    <p class="book-description">
+                        Why do people say yes? Robert Cialdini
+                        explains the psychology of persuasion
+                        and the principles that influence how
+                        people make everyday decisions.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Robert B. Cialdini</strong>
+                            <span>Psychologist & Author</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹450</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 7 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780553383713-L.jpg"
+                        alt="Emotional Intelligence book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Emotional Psychology</span>
+                    <h3>Emotional Intelligence</h3>
+
+                    <p class="book-description">
+                        Understand the role of emotions in
+                        relationships, work and personal growth.
+                        Daniel Goleman explains why emotional
+                        awareness matters in everyday life.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Daniel Goleman</strong>
+                            <span>Psychologist & Author</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹399</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 8 -->
+
+            <article class="book-card">
+
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780307352156-L.jpg" alt="Quiet book cover">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Personality Psychology</span>
+                    <h3>Quiet</h3>
+
+                    <p class="book-description">
+                        Susan Cain explores the strengths of
+                        introverted people and explains how
+                        quieter personalities contribute to
+                        relationships, creativity and society.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop"
+                            alt="Author portrait">
+                        <div class="author-details">
+                            <strong>Susan Cain</strong>
+                            <span>Writer & Speaker</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹349</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+
+            </article>
+
+            <!-- BOOK 9 -->
+
+            <article class="book-card">
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780061353246-L.jpg" alt="Predictably Irrational">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Decision Making</span>
+                    <h3>Predictably Irrational</h3>
+                    <p class="book-description">
+                        Dan Ariely explores why people often make
+                        irrational decisions. The book explains how
+                        emotions, expectations and social influences
+                        affect our everyday choices.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop"
+                            alt="Author">
+                        <div class="author-details">
+                            <strong>Dan Ariely</strong>
+                            <span>Behavioural Economist</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹449</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BOOK 10 -->
+
+            <article class="book-card">
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780465028023-L.jpg" alt="The Happiness Hypothesis">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Positive Psychology</span>
+                    <h3>The Happiness Hypothesis</h3>
+                    <p class="book-description">
+                        Jonathan Haidt explores happiness, human
+                        relationships and personal values by combining
+                        modern psychology with ancient wisdom.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author">
+                        <div class="author-details">
+                            <strong>Jonathan Haidt</strong>
+                            <span>Social Psychologist</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹499</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BOOK 11 -->
+
+            <article class="book-card">
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780345410030-L.jpg" alt="Games People Play">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Relationship Psychology</span>
+                    <h3>Games People Play</h3>
+                    <p class="book-description">
+                        Eric Berne explains hidden patterns in human
+                        communication and relationships. It introduces
+                        transactional analysis and social behaviour.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop"
+                            alt="Author">
+                        <div class="author-details">
+                            <strong>Eric Berne</strong>
+                            <span>Psychiatrist & Author</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹299</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- BOOK 12 -->
+
+            <article class="book-card">
+                <div class="book-cover">
+                    <img src="https://covers.openlibrary.org/b/isbn/9780143127741-L.jpg" alt="The Body Keeps the Score">
+                </div>
+
+                <div class="book-info">
+                    <span class="book-category">Mind & Brain</span>
+                    <h3>The Body Keeps the Score</h3>
+                    <p class="book-description">
+                        Bessel van der Kolk explores the connection
+                        between the brain, body and traumatic experiences,
+                        explaining how these experiences can affect us.
+                    </p>
+
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop"
+                            alt="Author">
+                        <div class="author-details">
+                            <strong>Bessel van der Kolk</strong>
+                            <span>Psychiatrist & Researcher</span>
+                        </div>
+                    </div>
+
+                    <div class="book-bottom">
+                        <span class="price">₹599</span>
+                        <a href="#books" class="buy-button">View Book →</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- AUTHORS SECTION -->
+
+    <section class="authors-section" id="authors">
+
+        <div class="small-heading">THE MINDS BEHIND THE BOOKS</div>
+
+        <h2>Meet the Authors.</h2>
+
+        <p class="authors-intro">
+            Discover the people whose ideas help us
+            understand ourselves and the world around us.
+        </p>
+
+        <div class="authors-grid">
+
+            <div class="author-card">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300" alt="James Clear">
+                <h3>James Clear</h3>
+                <span>Habits & Personal Growth</span>
+                <p>
+                    An author known for his work on habits,
+                    continuous improvement and behaviour change.
+                </p>
+            </div>
+
+            <div class="author-card">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300" alt="Daniel Kahneman">
+                <h3>Daniel Kahneman</h3>
+                <span>Cognitive Psychology</span>
+                <p>
+                    A Nobel Prize-winning psychologist known
+                    for research on human judgement and decisions.
+                </p>
+            </div>
+
+            <div class="author-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="Susan Cain">
+                <h3>Susan Cain</h3>
+                <span>Personality & Behaviour</span>
+                <p>
+                    An author who explores introversion
+                    and the strengths of quieter personalities.
+                </p>
+            </div>
+
+            <div class="author-card">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" alt="Morgan Housel">
+                <h3>Morgan Housel</h3>
+                <span>Behavioural Finance</span>
+                <p>
+                    A writer who explores how psychology
+                    and emotions influence financial decisions.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <div>
+            <div class="small-heading">ABOUT THE MIND SHELF</div>
+
+            <h2>
+                A little curiosity<br>
+                can change everything.
+            </h2>
+
+            <p>
+                The Mind Shelf is a digital collection
+                created for people who are curious about
+                human behaviour, emotions, habits and
+                the science of the mind.
+
+                <br><br>
+
+                Our goal is simple: bring meaningful books
+                together in one comfortable space, making
+                it easier to discover your next read.
+            </p>
+        </div>
+
+        <img class="about-image"
+            src="https://images.unsplash.com/photo-1506880018603-83d5b814b5a6?auto=format&fit=crop&w=1000&q=85"
+            alt="Books and reading space">
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+                <div class="logo">The Mind Shelf.</div>
+                <p>For curious minds and thoughtful readers.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#books">Books</a>
+                <a href="#authors">Authors</a>
+                <a href="#about">About</a>
+            </div>
+
+        </div>
+
+
+
+    </footer>
+
+</body>
+
+</html>
