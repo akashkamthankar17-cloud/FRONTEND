@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEXORA | Explore Beyond Limits</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080914;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --purple: #a277ff;
+            --blue: #568bff;
+            --muted: #a7a7bd;
+        }
+
+        /* ===== NAVBAR ===== */
+
+        .navbar {
+            width: 100%;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 9, 20, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid #ffffff15;
+        }
+
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: 900;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #c0bfd0;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--purple);
+        }
+
+        .nav-button {
+            text-decoration: none;
+            color: white;
+            padding: 12px 22px;
+            border: 1px solid var(--purple);
+            border-radius: 30px;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .nav-button:hover {
+            background: var(--purple);
+            box-shadow: 0 0 25px #a277ff70;
+        }
+
+        /* ===== HERO SECTION ===== */
+
+        .hero {
+            min-height: 680px;
+            padding: 90px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+
+            background:
+                radial-gradient(circle at 80% 50%, #6038a630, transparent 35%),
+                radial-gradient(circle at 10% 90%, #284d9c25, transparent 35%);
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .tag {
+            color: #b99aff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 6vw, 78px);
+            line-height: 1.08;
+            letter-spacing: -4px;
+            font-weight: 900;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #bd91ff, #5899ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+            margin-top: 25px;
+            max-width: 450px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-block;
+            transition: .3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(110deg, #9668ff, #568bff);
+            color: white;
+            box-shadow: 0 8px 30px #795aff40;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px #795aff80;
+        }
+
+        .secondary-btn {
+            border: 1px solid #ffffff40;
+            color: white;
+        }
+
+        .secondary-btn:hover {
+            background: #ffffff15;
+        }
+
+        /* ===== STATS ===== */
+
+        .stats {
+            display: flex;
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .stats h2 {
+            font-size: 27px;
+        }
+
+        .stats p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* ===== PLANET ANIMATION ===== */
+
+        .hero-visual {
+            width: 400px;
+            height: 400px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .planet {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+
+            background:
+                radial-gradient(circle at 30% 25%,
+                    #e9d6ff,
+                    #9c66f4 35%,
+                    #4933a5 70%,
+                    #11152c);
+
+            box-shadow:
+                0 0 50px #a277ff90,
+                0 0 130px #6047d850,
+                inset -25px -25px 50px #080914;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        .planet span {
+            font-size: 45px;
+            text-shadow: 0 0 20px white;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid #a277ff60;
+            border-radius: 50%;
+        }
+
+        .orbit-1 {
+            width: 370px;
+            height: 150px;
+            transform: rotate(-25deg);
+        }
+
+        .orbit-2 {
+            width: 320px;
+            height: 320px;
+            border-style: dashed;
+            opacity: .5;
+            animation: rotate 25s linear infinite;
+        }
+
+        @keyframes floating {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .floating-card {
+            position: absolute;
+            right: -15px;
+            bottom: 30px;
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff12;
+            border: 1px solid #ffffff30;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+        }
+
+        .floating-card .icon {
+            font-size: 30px;
+            color: #c6a7ff;
+        }
+
+        .floating-card h4 {
+            font-size: 12px;
+        }
+
+        .floating-card p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        /* ===== DISCOVER SECTION ===== */
+
+        .discover {
+            padding: 100px 10%;
+            background: #0d0e1d;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 4vw, 48px);
+            letter-spacing: -2px;
+        }
+
+        .section-heading p:last-child {
+            color: var(--muted);
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        /* ===== DISCOVER CARDS ===== */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            padding: 35px 28px;
+            background: linear-gradient(145deg, #191a30, #10111f);
+            border: 1px solid #ffffff15;
+            border-radius: 20px;
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #a277ff;
+            box-shadow: 0 15px 40px #7655ff25;
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 35px;
+        }
+
+        .card-number {
+            color: var(--purple);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 21px;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .card a {
+            text-decoration: none;
+            color: #b99aff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+
+        .about {
+            padding: 110px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+
+            background:
+                radial-gradient(circle at 20% 50%, #6042a625, transparent 35%);
+        }
+
+        .about-visual {
+            width: 45%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-circle {
+            width: 290px;
+            height: 290px;
+            border-radius: 50%;
+            border: 1px solid #a277ff80;
+
+            background: radial-gradient(circle, #7651c650, #101225 70%);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            box-shadow: 0 0 80px #805aff30;
+        }
+
+        .about-circle span {
+            color: #c5a7ff;
+            font-size: 25px;
+        }
+
+        .about-circle h2 {
+            font-size: 110px;
+            background: linear-gradient(120deg, #d7c0ff, #718aff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-circle p {
+            color: #c5a7ff;
+            font-size: 9px;
+            letter-spacing: 4px;
+        }
+
+        .about-content {
+            max-width: 480px;
+        }
+
+        .about-content h2 {
+            font-size: 45px;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .about-content>p:not(.tag) {
+            color: var(--muted);
+            line-height: 2;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+
+        .contact {
+            text-align: center;
+            padding: 110px 20px;
+
+            background:
+                radial-gradient(circle at center, #54358b45, transparent 65%),
+                #111225;
+        }
+
+        .contact h2 {
+            font-size: clamp(30px, 5vw, 50px);
+            margin-bottom: 20px;
+        }
+
+        .contact-description {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer {
+            padding: 30px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid #ffffff15;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer a:last-child {
+            color: #b99aff;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+
+        @media(max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-visual {
+                width: 100%;
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            .navbar {
+                padding: 20px 5%;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-button {
+                font-size: 11px;
+                padding: 10px 14px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .stats {
+                gap: 25px;
+            }
+
+            .stats h2 {
+                font-size: 21px;
+            }
+
+            .hero-visual {
+                transform: scale(.8);
+                margin: -20px 0;
+            }
+
+            .discover,
+            .about {
+                padding: 75px 6%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content h2 {
+                font-size: 35px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">VEX<span>ORA.</span></a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#discover">Discover</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#discover" class="nav-button">Explore Now ↗</a>
+
+    </header>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tag">✦ THE FUTURE STARTS HERE</p>
+
+            <h1>
+                Explore Beyond
+                <span class="gradient-text">Limits.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover extraordinary ideas, explore creative
+                possibilities and experience a new world of digital
+                inspiration.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#discover" class="btn primary-btn">
+                    Start Exploring ↗
+                </a>
+
+                <a href="#about" class="btn secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+            <div class="stats">
+
+                <div>
+                    <h2>10K+</h2>
+                    <p>Explorers</p>
+                </div>
+
+                <div>
+                    <h2>250+</h2>
+                    <p>Discoveries</p>
+                </div>
+
+                <div>
+                    <h2>50+</h2>
+                    <p>Categories</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+
+            <div class="planet">
+                <span>✦</span>
+            </div>
+
+            <div class="floating-card">
+
+                <span class="icon">✧</span>
+
+                <div>
+                    <h4>Think Beyond</h4>
+                    <p>Imagine the impossible.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DISCOVER SECTION -->
+
+    <section class="discover" id="discover">
+
+        <div class="section-heading">
+
+            <p class="tag">✦ EXPLORE THE UNKNOWN</p>
+
+            <h2>
+                Discover Something
+                <span class="gradient-text">New.</span>
+            </h2>
+
+            <p>Explore ideas that inspire your imagination.</p>
+
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">🚀</div>
+
+                <p class="card-number">01 / FUTURE</p>
+
+                <h3>Future Technology</h3>
+
+                <p class="card-description">
+                    Explore futuristic innovations and technologies
+                    changing the world.
+                </p>
+
+                <a href="#contact">Explore More ↗</a>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">🌌</div>
+
+                <p class="card-number">02 / UNIVERSE</p>
+
+                <h3>Cosmic Universe</h3>
+
+                <p class="card-description">
+                    Discover the mysteries of galaxies, stars and
+                    the endless universe.
+                </p>
+
+                <a href="#contact">Explore More ↗</a>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">🎨</div>
+
+                <p class="card-number">03 / CREATIVITY</p>
+
+                <h3>Creative World</h3>
+
+                <p class="card-description">
+                    Find inspiration through imagination, art
+                    and creative thinking.
+                </p>
+
+                <a href="#contact">Explore More ↗</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="about" id="about">
+
+        <div class="about-visual">
+
+            <div class="about-circle">
+
+                <span>✦</span>
+
+                <h2>V</h2>
+
+                <p>THINK DIFFERENTLY</p>
+
+            </div>
+
+        </div>
+
+        <div class="about-content">
+
+            <p class="tag">✦ WHO WE ARE</p>
+
+            <h2>
+                Ideas Have No
+                <span class="gradient-text">Boundaries.</span>
+            </h2>
+
+            <p>
+                VEXORA is a creative digital space designed for
+                curious minds. Our mission is to inspire people
+                to think differently, discover new possibilities
+                and explore the future.
+            </p>
+
+            <a href="#contact" class="btn primary-btn">
+                Join Our Journey ↗
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="contact" id="contact">
+
+        <p class="tag">✦ LET'S CONNECT</p>
+
+        <h2>
+            Ready to Explore the
+            <span class="gradient-text">Future?</span>
+        </h2>
+
+        <p class="contact-description">
+            Every great journey begins with one small step.
+        </p>
+
+        <a href="mailto:hello@vexora.com" class="btn primary-btn">
+            Get In Touch ↗
+        </a>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <a href="#home" class="logo">VEX<span>ORA.</span></a>
+
+        <p>© 2026 VEXORA. Designed to inspire.</p>
+
+        <a href="#home">Back to Top ↑</a>
+
+    </footer>
+
+</body>
+
+</html>
